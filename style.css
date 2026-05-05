@@ -76,6 +76,11 @@ h1 {
     margin-bottom: 0.5rem;
 }
 
+h2 {
+    font-size: 1.15rem;
+    margin: 0 0 1rem;
+}
+
 .numbers {
     display: flex;
     justify-content: center;
@@ -158,5 +163,62 @@ button:hover {
 }
 
 .generate-button:hover {
+    background-color: var(--primary-hover);
+}
+
+.partner-section {
+    border-top: 1px solid rgba(117, 132, 164, 0.28);
+    margin-top: 2rem;
+    padding-top: 1.75rem;
+    text-align: left;
+}
+
+.partner-form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.partner-form label {
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.partner-form input,
+.partner-form textarea {
+    background-color: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(117, 132, 164, 0.34);
+    border-radius: 5px;
+    color: #151c2f;
+    font: inherit;
+    padding: 0.8rem 0.9rem;
+    width: 100%;
+}
+
+body.dark-mode .partner-form input,
+body.dark-mode .partner-form textarea {
+    background-color: rgba(8, 14, 27, 0.72);
+    border-color: rgba(189, 201, 226, 0.28);
+    color: #f3f7fb;
+}
+
+.partner-form input:focus,
+.partner-form textarea:focus {
+    border-color: var(--primary);
+    outline: 3px solid color-mix(in srgb, var(--primary) 26%, transparent);
+}
+
+.partner-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.submit-button {
+    background-color: var(--primary);
+    margin-top: 0.25rem;
+    width: 100%;
+}
+
+.submit-button:hover {
     background-color: var(--primary-hover);
 }
