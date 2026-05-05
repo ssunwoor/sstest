@@ -1,23 +1,60 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --page-bg: #f0f4f8;
+    --panel-bg: #ffffff;
+    --text: #172033;
+    --muted: #617084;
+    --ball-bg: #e8eef6;
+    --ball-text: #172033;
+    --primary: #258c54;
+    --primary-hover: #1f7747;
+    --secondary-bg: #edf2f7;
+    --secondary-text: #172033;
+    --shadow: 0 18px 50px rgba(38, 55, 77, 0.16);
+}
+
 body {
-    background-color: #f0f0f0;
+    background-color: var(--page-bg);
+    color: var(--text);
     font-family: sans-serif;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     margin: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.dark-mode {
+    --page-bg: #10141f;
+    --panel-bg: #1a2130;
+    --text: #f3f7fb;
+    --muted: #a9b5c5;
+    --ball-bg: #283348;
+    --ball-text: #f3f7fb;
+    --primary: #44b678;
+    --primary-hover: #3aa168;
+    --secondary-bg: #273247;
+    --secondary-text: #f3f7fb;
+    --shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
 }
 
 .container {
-    background-color: white;
+    background-color: var(--panel-bg);
     padding: 2rem;
     border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow);
     text-align: center;
+    width: min(92vw, 520px);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 h1 {
     margin-top: 0;
+    margin-bottom: 0.5rem;
 }
 
 .numbers {
@@ -25,12 +62,15 @@ h1 {
     justify-content: center;
     gap: 1rem;
     margin: 2rem 0;
+    min-height: 50px;
+    flex-wrap: wrap;
 }
 
 .number {
     width: 50px;
     height: 50px;
-    background-color: #eee;
+    background-color: var(--ball-bg);
+    color: var(--ball-text);
     border-radius: 50%;
     display: flex;
     justify-content: center;
@@ -40,15 +80,37 @@ h1 {
 }
 
 button {
-    background-color: #4CAF50;
-    color: white;
+    color: #ffffff;
     padding: 1rem 2rem;
     border: none;
     border-radius: 5px;
     cursor: pointer;
     font-size: 1rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--primary) 45%, transparent);
+    outline-offset: 3px;
 }
 
 button:hover {
-    background-color: #45a049;
+    transform: translateY(-1px);
+}
+
+.theme-toggle {
+    background-color: var(--secondary-bg);
+    color: var(--secondary-text);
+    display: block;
+    margin: 0 0 1.5rem auto;
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+}
+
+.generate-button {
+    background-color: var(--primary);
+}
+
+.generate-button:hover {
+    background-color: var(--primary-hover);
 }
