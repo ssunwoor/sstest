@@ -21,6 +21,22 @@ themeToggleBtn.addEventListener('click', () => {
     applyTheme(nextTheme);
 });
 
+const getBallClass = number => {
+    if (number <= 10) {
+        return 'ball-yellow';
+    }
+    if (number <= 20) {
+        return 'ball-blue';
+    }
+    if (number <= 30) {
+        return 'ball-red';
+    }
+    if (number <= 40) {
+        return 'ball-gray';
+    }
+    return 'ball-green';
+};
+
 generateBtn.addEventListener('click', () => {
     numbersContainer.innerHTML = '';
     const lottoNumbers = [];
@@ -33,7 +49,7 @@ generateBtn.addEventListener('click', () => {
     lottoNumbers.sort((a, b) => a - b);
     lottoNumbers.forEach(number => {
         const numberDiv = document.createElement('div');
-        numberDiv.classList.add('number');
+        numberDiv.classList.add('number', getBallClass(number));
         numberDiv.textContent = number;
         numbersContainer.appendChild(numberDiv);
     });

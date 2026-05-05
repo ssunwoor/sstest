@@ -3,20 +3,24 @@
 }
 
 :root {
-    --page-bg: #f0f4f8;
-    --panel-bg: #ffffff;
-    --text: #172033;
-    --muted: #617084;
-    --ball-bg: #e8eef6;
-    --ball-text: #172033;
-    --primary: #258c54;
-    --primary-hover: #1f7747;
-    --secondary-bg: #edf2f7;
-    --secondary-text: #172033;
-    --shadow: 0 18px 50px rgba(38, 55, 77, 0.16);
+    --page-bg: #07111f;
+    --panel-bg: rgba(255, 255, 255, 0.9);
+    --text: #151c2f;
+    --primary: #4866f2;
+    --primary-hover: #3650c6;
+    --secondary-bg: #edf2ff;
+    --secondary-text: #151c2f;
+    --shadow: 0 22px 70px rgba(1, 6, 18, 0.42);
 }
 
 body {
+    background:
+        radial-gradient(circle at 18% 22%, rgba(117, 156, 255, 0.55) 0 1px, transparent 2px),
+        radial-gradient(circle at 76% 15%, rgba(255, 255, 255, 0.9) 0 1px, transparent 2px),
+        radial-gradient(circle at 61% 78%, rgba(138, 210, 255, 0.6) 0 1px, transparent 2px),
+        radial-gradient(circle at 35% 70%, rgba(255, 236, 179, 0.75) 0 1px, transparent 2px),
+        radial-gradient(circle at 50% 45%, rgba(73, 108, 210, 0.28), transparent 32%),
+        linear-gradient(135deg, #050914 0%, var(--page-bg) 42%, #180d31 100%);
     background-color: var(--page-bg);
     color: var(--text);
     font-family: sans-serif;
@@ -26,29 +30,44 @@ body {
     min-height: 100vh;
     margin: 0;
     transition: background-color 0.2s ease, color 0.2s ease;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1px, transparent 1px),
+        radial-gradient(circle, rgba(170, 211, 255, 0.7) 0 1px, transparent 1px);
+    background-position: 0 0, 38px 52px;
+    background-size: 96px 96px, 132px 132px;
+    content: "";
+    inset: 0;
+    opacity: 0.55;
+    pointer-events: none;
+    position: fixed;
 }
 
 body.dark-mode {
-    --page-bg: #10141f;
-    --panel-bg: #1a2130;
+    --page-bg: #020711;
+    --panel-bg: rgba(17, 25, 43, 0.88);
     --text: #f3f7fb;
-    --muted: #a9b5c5;
-    --ball-bg: #283348;
-    --ball-text: #f3f7fb;
-    --primary: #44b678;
-    --primary-hover: #3aa168;
-    --secondary-bg: #273247;
+    --primary: #8297ff;
+    --primary-hover: #6f83e6;
+    --secondary-bg: rgba(39, 50, 71, 0.92);
     --secondary-text: #f3f7fb;
-    --shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+    --shadow: 0 22px 70px rgba(0, 0, 0, 0.52);
 }
 
 .container {
+    backdrop-filter: blur(16px);
     background-color: var(--panel-bg);
     padding: 2rem;
     border-radius: 10px;
     box-shadow: var(--shadow);
+    position: relative;
     text-align: center;
     width: min(92vw, 520px);
+    z-index: 1;
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -67,16 +86,43 @@ h1 {
 }
 
 .number {
-    width: 50px;
-    height: 50px;
-    background-color: var(--ball-bg);
-    color: var(--ball-text);
+    border: 2px solid rgba(255, 255, 255, 0.78);
     border-radius: 50%;
+    box-shadow:
+        inset -8px -10px 16px rgba(0, 0, 0, 0.22),
+        inset 7px 7px 10px rgba(255, 255, 255, 0.36),
+        0 8px 18px rgba(0, 0, 0, 0.22);
+    color: #ffffff;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 1.5rem;
     font-weight: bold;
+    height: 50px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
+    width: 50px;
+}
+
+.ball-yellow {
+    background: radial-gradient(circle at 34% 26%, #fff6b8 0 16%, #f4c542 38%, #d49a10 100%);
+    color: #2d2405;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.ball-blue {
+    background: radial-gradient(circle at 34% 26%, #c8edff 0 16%, #4b9dde 42%, #1762b0 100%);
+}
+
+.ball-red {
+    background: radial-gradient(circle at 34% 26%, #ffd2d2 0 16%, #e95a5f 42%, #b91e32 100%);
+}
+
+.ball-gray {
+    background: radial-gradient(circle at 34% 26%, #f1f3f5 0 16%, #7d8792 42%, #303846 100%);
+}
+
+.ball-green {
+    background: radial-gradient(circle at 34% 26%, #cbf7dc 0 16%, #48b879 42%, #14783f 100%);
 }
 
 button {
