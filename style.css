@@ -222,3 +222,33 @@ body.dark-mode .partner-form textarea {
 .submit-button:hover {
     background-color: var(--primary-hover);
 }
+
+.comments-section {
+    border-top: 1px solid rgba(117, 132, 164, 0.28);
+    margin-top: 2rem;
+    padding-top: 1.75rem;
+    text-align: left;
+}
+
+#disqus_thread {
+    background-color: rgba(255, 255, 255, 0.74);
+    border: 1px solid rgba(117, 132, 164, 0.2);
+    border-radius: 8px;
+    min-height: 260px;
+    padding: 1rem;
+}
+
+body.dark-mode #disqus_thread {
+    background-color: rgba(8, 14, 27, 0.64);
+    border-color: rgba(189, 201, 226, 0.18);
+}
+
+.comments-section noscript {
+    display: block;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.comments-section a {
+    color: var(--primary);
+}
